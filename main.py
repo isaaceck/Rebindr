@@ -1,10 +1,12 @@
 from bible import *
+from database import initdb
 
 
 import flet as ft
 
 
 def main(page: ft.Page):
+    initdb()
     page.title = "Rebindr"
     page.dark_theme
     deadline = 'red'
