@@ -10,8 +10,8 @@ def main(page: ft.Page):
     page.title = "Rebindr"
     page.dark_theme
     deadline = 'red'
-    def testbutton(e: ft.Event[ft.Button]):
-        page.show_dialog(ft.SnackBar(ft.Text("Button clicked!"), bgcolor='yellow'))
+    
+    test = bible(10, 'joe', 'bc waxy red', 'white', '12/14/26', 'not started', '')
     
     page.add(
         ft.Row(
@@ -26,6 +26,13 @@ def main(page: ft.Page):
         ),
         ft.Row(
             ft.Text('Upcoming Deadlines:', color=deadline)
+        ),
+        ft.Column(
+            controls=[
+                ft.Button(f"Customer: {test.customer}, Deadline: {test.deadline}"),
+                ft.Button(f"Customer: {test.customer}, Deadline: {test.deadline}"),
+                ft.Button(f"Customer: {test.customer}, Deadline: {test.deadline}")
+            ]
         )
     )
 
