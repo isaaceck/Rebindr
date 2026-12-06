@@ -11,22 +11,21 @@ def main(page: ft.Page):
     initdb()
     page.title = "Rebindr"
     page.dark_theme
+
     
 
-    def route_change(e):
+    def route_change(e=None):
         page.views.clear()
-        page.views.append(
-            View(
-                "/pages/home",
-
-            )
-        )
+        page.views.append(home(page))
         if page.route == "/pages/add":
-            page.views.append(
-                "/pages/add"
-            )
-            page.update()
+            page.views.append(add(page))
+        page.update()
 
+    page.on_route_change = route_change
+    route_change()
+
+
+    
 #def open_add(e):
 #    ft.page.navigate("/pages/add")
 
