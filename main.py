@@ -2,6 +2,8 @@ from bible import *
 from database import initdb
 from pages.home import home
 from pages.add import add
+from pages.search import search
+from pages.todo import todo
 
 
 import flet as ft
@@ -29,10 +31,5 @@ def main(page: ft.Page):
 
     page.on_route_change = route_change
     route_change()
-
-
-    
-#def open_add(e):
-#    ft.page.navigate("/pages/add")
 
 ft.run(main)
