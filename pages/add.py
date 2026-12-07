@@ -8,14 +8,14 @@ def add(page: ft.Page):
     deadline = ft.TextField(hint_text='Day/Month/Year - 00/00/00')
     notes = ft.TextField(multiline=True, min_lines=3, max_lines=7)
     
-    return page.View(
+    return ft.View(
         route="/pages/add",    
         controls=[
             ft.Row(
                 controls=[
-                    ft.Button('Home'),
-                    ft.Button('search'),
-                    ft.Button('To Do')
+                    ft.Button('Home', on_click=lambda _: page.push_route('/pages/home')),
+                    ft.Button('search', on_click=lambda _: page.push_route('/pages/search')),
+                    ft.Button('To Do', on_click=lambda _: page.push_route('/pages/todo'))
                 ]
             ),
             ft.Column(

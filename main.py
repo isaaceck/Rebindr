@@ -19,6 +19,12 @@ def main(page: ft.Page):
         page.views.append(home(page))
         if page.route == "/pages/add":
             page.views.append(add(page))
+        if page.route == "/pages/home":
+            page.views.append(home(page))
+        if page.route == "/pages/search":
+            page.views.append(search(page))
+        if page.route == "/pages/todo":
+            page.views.append(todo(page))
         page.update()
 
     page.on_route_change = route_change
