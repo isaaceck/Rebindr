@@ -15,3 +15,19 @@ def initdb():
             )''')
     conn.commit()
     conn.close()
+
+def add_bible(customer, cover, liner, deadline, notes):
+    conn = sqlite3.connect('database.db')
+    c = conn.cursor()
+    c.execute('''INSERT INTO bibles (sn, customer, cover, liner, deadline, status, notes)
+    VALUES(NULL,?,?,?,?,NULL,?)''', (customer, cover, liner, deadline, notes))
+    conn.commit()
+    conn.close()
+
+def search_name(customer):
+    conn = sqlite3.connect('database.db')
+    c = conn.cursor()
+    c.execute('''SELECT * FROM bibles WHERE customer = ?''', (customer,))
+    result = c.fetchall()
+    conn.close()
+    return result

@@ -1,5 +1,5 @@
 from bible import *
-from database import initdb
+from database import *
 from pages.home import home
 from pages.add import add
 from pages.search import search
@@ -13,6 +13,7 @@ def main(page: ft.Page):
     initdb()
     page.title = "Rebindr"
     page.dark_theme
+    
 
     
 
