@@ -31,3 +31,19 @@ def search_name(customer):
     result = c.fetchall()
     conn.close()
     return result
+
+def search_status(status):
+    conn = sqlite3.connect('database.db')
+    c = conn.cursor()
+    c.execute('''SELECT * FROM bibles WHERE status = ?''', (status))
+    result = c.fetchall()
+    conn.close()
+    return result
+
+def search_sn(sn):
+    conn = sqlite3.connect('database.db')
+    c = conn.cursor()
+    c.execute('''SELECT * FROM bibles WHERE sn = ?''', (sn))
+    result = c.fetchall()
+    conn.close()
+    return result

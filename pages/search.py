@@ -1,8 +1,28 @@
 import flet as ft
+from database import add_bible
 
 def search(page: ft.Page):
+
+    customer = ft.TextField()
+    cover = ft.TextField()
+    liner = ft.TextField()
+    deadline = ft.TextField(hint_text='Day/Month/Year - 00/00/00')
+    notes = ft.TextField(multiline=True, min_lines=3, max_lines=7)
+    
+
+    def search(e):
+        
+        customer.value = ""
+        cover.value = ""
+        liner.value = ""
+        deadline.value = ""
+        notes.value = ""
+
+    
+
+    
     return ft.View(
-        route="/pages/search",
+        route="/pages/search",    
         controls=[
             ft.Row(
                 controls=[
@@ -11,8 +31,21 @@ def search(page: ft.Page):
                     ft.Button('To Do', on_click=lambda _: page.push_route('/pages/todo'))
                 ]
             ),
-            ft.Row(
-                ft.Text('search')
+            ft.Column(
+                controls=[
+                    ft.Text('Search'),
+                    ft.Text('Customer:'),
+                    customer,
+                    ft.Text('Cover:'),
+                    cover,
+                    ft.Text('liner'),
+                    liner,
+                    ft.Text('Deadline:'),
+                    deadline,
+                    ft.Text('Notes:'),
+                    notes,
+                    ft.Button('Search', on_click=search),
+                ],
             )
         ]
     )
