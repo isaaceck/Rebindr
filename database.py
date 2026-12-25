@@ -28,9 +28,9 @@ def search_name(customer):
     conn = sqlite3.connect('database.db')
     c = conn.cursor()
     c.execute('''SELECT * FROM bibles WHERE customer = ?''', (customer,))
-    result = c.fetchall()
+    result = c.fetchone()
     conn.close()
-    return result
+    return list(result)
 
 def search_status(status):
     conn = sqlite3.connect('database.db')

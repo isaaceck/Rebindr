@@ -1,24 +1,35 @@
 import flet as ft
-from database import add_bible
+from database import add_bible, search_name, search_sn, search_status
 
 def search(page: ft.Page):
 
     customer = ft.TextField()
-    cover = ft.TextField()
-    liner = ft.TextField()
-    deadline = ft.TextField(hint_text='Day/Month/Year - 00/00/00')
-    notes = ft.TextField(multiline=True, min_lines=3, max_lines=7)
-    
+    status = ft.TextField()
+    sn = ft.TextField()
+
 
     def search(e):
-        
+        name_list = search_name(customer.value)
+        c.value= name_list[1]
+        sn.value= name_list[0]
+        cov.value= name_list[2]
+        lin.value = name_list[3]
+        dl.value = name_list[4]
+        st.value = name_list[5]
+        notes.value = name_list[6]
         customer.value = ""
-        cover.value = ""
-        liner.value = ""
-        deadline.value = ""
-        notes.value = ""
+        status.value = ""
+        sn.value = ""
 
-    
+    number = ft.Text()
+    c = ft.Text()
+    cov = ft.Text()
+    lin = ft.Text()
+    dl = ft.Text()
+    st = ft.Text()
+    notes = ft.Text()
+
+
 
     
     return ft.View(
@@ -36,16 +47,31 @@ def search(page: ft.Page):
                     ft.Text('Search'),
                     ft.Text('Customer:'),
                     customer,
-                    ft.Text('Cover:'),
-                    cover,
-                    ft.Text('liner'),
-                    liner,
-                    ft.Text('Deadline:'),
-                    deadline,
-                    ft.Text('Notes:'),
-                    notes,
-                    ft.Button('Search', on_click=search),
+                    ft.Text('Status:'),
+                    status,
+                    ft.Text('Serial Number:'),
+                    sn,
+                    ft.Button('Search', on_click=search)
                 ],
+            ),
+            ft.Column(
+                controls=[
+                    ft.Text('Serial Number:'),
+                    number,
+                    ft.Text('Customer:'),
+                    c,
+                    ft.Text('Cover:'),
+                    cov,
+                    ft.Text('Liner:'),
+                    lin,
+                    ft.Text('Dead Line'),
+                    dl,
+                    ft.Text('Status:'),
+                    st,
+                    ft.Text('Notes:'),
+                    notes
+
+                ]
             )
         ]
     )
