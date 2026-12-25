@@ -1,4 +1,5 @@
 import flet as ft
+from database import add_bible
 
 def add(page: ft.Page):
 
@@ -7,6 +8,18 @@ def add(page: ft.Page):
     liner = ft.TextField()
     deadline = ft.TextField(hint_text='Day/Month/Year - 00/00/00')
     notes = ft.TextField(multiline=True, min_lines=3, max_lines=7)
+    
+
+    def add(e):
+        add_bible(customer.value, cover.value, liner.value, deadline.value, notes.value)
+        customer.value = ""
+        cover.value = ""
+        liner.value = ""
+        deadline.value = ""
+        notes.value = ""
+
+    
+
     
     return ft.View(
         route="/pages/add",    
@@ -30,7 +43,7 @@ def add(page: ft.Page):
                     deadline,
                     ft.Text('Notes:'),
                     notes,
-                    ft.Button('Add')
+                    ft.Button('Add', on_click=add),
                 ],
             )
         ]
